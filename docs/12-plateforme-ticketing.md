@@ -87,11 +87,14 @@ L'analyse PowerShell ne tourne pas dans les fonctions Deno actuelles : elle dema
 
 **Rôle** : une option du technicien, jamais un maillon automatique. La génération par défaut se fait avec Mistral (données dans l'UE, règle 7), et la vérification se fait sur le poste par le script de détection : Copilot ne voit pas le poste et ne peut rien vérifier.
 
-**Ce que la recherche du 30 novembre 2026 a trouvé, à revérifier sur la documentation Microsoft avant le test (P1.4)** : une API de conversation avec Copilot existe. Elle fonctionne seulement au nom d'un utilisateur connecté (permission déléguée), avec une licence Microsoft 365 Copilot, ne renvoie que du texte et n'exécute rien.
+**Vérifié sur la documentation Microsoft le 2 décembre 2026** : l'API de conversation avec Copilot (`POST https://graph.microsoft.com/beta/copilot/conversations/{id}/chat`) est en **préversion** ; Microsoft écrit « Use of these APIs in production applications is not supported ». Elle ne fonctionne qu'au nom d'une personne connectée (pas d'accès « application »). Surtout, elle exige **toutes** ces permissions : `Sites.Read.All`, `Mail.Read`, `People.Read.All`, `OnlineMeetingTranscript.Read.All`, `Chat.Read`, `ChannelMessage.Read.All`, `ExternalItem.Read.All`. Autrement dit, lire tout le courrier, tous les sites et toutes les discussions du technicien, pour réécrire un script. C'est contraire au moindre privilège (menace M05). La recherche web s'y coupe par `contextualResources.webContext.isWebEnabled = false` ([référence](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/chat/copilotconversation-chat), [sécurité](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copilot-apis-security-authentication)).
 
-**Deux pistes de test sur le tenant du fondateur :**
-- **A. Copilot dans la console** : bouton « Demander à Copilot de revoir ce script » ; la réponse revient comme proposition, qui repasse par l'analyse (§ 5, condition 3).
-- **B. La plateforme dans Copilot** : un agent Copilot qui lit le ticket et le dossier par une API de la plateforme. Le technicien travaille depuis Copilot, mais les validations restent dans la plateforme.
+**Les trois pistes, dans l'ordre retenu :**
+- **Test 1, sans code, dès maintenant** : sur le tenant de test, un technicien colle dans Copilot la paire de scripts et le résultat de la détection, puis demande une correction. On note si la proposition passe l'analyse de la plateforme et corrige le problème. Il suffit d'un compte professionnel du tenant (Copilot Chat) ; l'agent Copilot de la piste B pourrait exiger une licence Microsoft 365 Copilot, à vérifier en P3.
+- **Piste B, en P3 : la plateforme dans Copilot.** Un agent Copilot appelle une API étroite de la plateforme : lire le ticket, lire le dossier, proposer une révision. La révision repasse par l'analyse et la relecture (§ 5). La plateforme ne demande aucune permission large sur le tenant.
+- **Piste A, écartée pour l'instant : Copilot appelé par la plateforme.** L'API est en préversion, non prise en charge en production, et ses permissions sont disproportionnées. À réexaminer si Microsoft la rend disponible en production avec des permissions étroites.
+
+**À vérifier par le fondateur dans le centre d'administration Microsoft 365** (Facturation, puis Vos produits) : Microsoft 365 Copilot, Microsoft 365 E3/E5 ou Windows Enterprise E3/E5 (pour les scripts d'Intune en P4), ou Business Premium.
 
 ## 7. L'annuaire des services
 
@@ -152,7 +155,7 @@ Sécurité :
 |---|---|---|
 | **P1** (en cours) | Ce cadrage, règles et modèle de menace, migration 21 (tickets natifs, horloge, annuaire) avec tests, plan de test Copilot | quelques jours |
 | **P2** | Entrées (widget, e-mail, GLPI) ; tri en voies ; responsable et plan ; dossier prérempli et redirection ; console centrée sur l'échéance | 2 à 3 semaines |
-| **P3** | Scripts : génération, service d'analyse, relecture, lancement par le technicien, vérification par la détection ; test de Copilot (piste A ou B) | 2 à 3 semaines |
+| **P3** | Scripts : génération, service d'analyse, relecture, lancement par le technicien, vérification par la détection ; test de Copilot (piste B, agent Copilot appelant une API étroite) | 2 à 3 semaines |
 | **P4** | Exécution par Intune au nom du technicien sur le tenant de test ; voie matériel et garanties constructeurs | 2 semaines |
 | **P5** | Banc d'évaluation des voies (jeu synthétique avec injections), rapport mensuel « 24 h », revue de sécurité, démo | 2 semaines |
 | **P6** | Conformité, mise en ligne, pilote mesuré (8 semaines au moins) | 2 à 3 mois |
