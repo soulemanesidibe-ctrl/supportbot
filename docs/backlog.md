@@ -69,13 +69,15 @@ Le fondateur étudie le passage de Relève à un outil de ticketing intelligent.
 - la plage horaire de référence d'un client ;
 - la forme de la garantie : un avoir plafonné si l'engagement n'est pas tenu.
 
-**Décisions encore ouvertes, avant tout code du pivot :**
-- la règle « jamais un script généré par l'IA » (`docs/07` § 4, menace M24) : la lever sous conditions ou non ;
-- le rôle de Microsoft 365 Copilot : option côté technicien, Mistral par défaut ;
-- l'ajout des voies « identité et accès » et « question ou demande » aux trois voies ;
-- couche sur GLPI ou outil de ticketing autonome ;
-- le nom ;
-- les critères d'arrêt.
+**Décisions du 2 décembre 2026 (suite)** :
+- la règle « jamais un script généré par l'IA » est **levée sous conditions** (règle 8 de `CLAUDE.md`, `docs/12` § 5, menace M24 révisée) ;
+- chaque ticket reçoit une solution ou une **redirection directe vers le bon service** : matériel, logiciel du poste, logiciel interne, éditeur, infrastructure ;
+- les tickets sont **natifs**, synchronisés avec GLPI quand le client l'utilise ;
+- le test de Copilot se fait sur le **tenant de test du fondateur, hors employeur**.
+
+**Le pivot démarre (jalon P1)** : cadrage `docs/12-plateforme-ticketing.md`, règles et modèle de menace (M41 à M44), migration 21 (tickets natifs, horloge, annuaire) avec ses tests et mutations, plan de test de Copilot. **J6 est mis en pause** : son banc d'évaluation sera repris pour le tri en voies (P5) ; l'évaluation réelle reprendra quand la clé OVHcloud sera utilisable.
+
+Encore ouverts : le rôle exact de Copilot (piste A ou B, `docs/12` § 6), le nom, les engagements intermédiaires à confirmer avec les ESN, les critères d'arrêt.
 
 ### Backlog produit ordonné (hors démo)
 

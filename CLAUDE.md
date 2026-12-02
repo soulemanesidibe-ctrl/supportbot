@@ -21,6 +21,11 @@
 5. **Journal d'audit** pour chaque appel au LLM et chaque action.
 6. **Isolation stricte entre organisations** par RLS et contrôle côté serveur à chaque requête ; une ESN ne voit que les clients qui ont approuvé la relation, et chaque technicien ESN seulement ceux qui lui sont assignés ; un client ne voit jamais un autre client ; le super administrateur ne lit aucune donnée client sans accès d'assistance approuvé et limité dans le temps. Rôles et tableaux de bord : `docs/10-roles-administration-cockpits.md`.
 7. **Données dans l'UE uniquement.**
+8. **Scripts préparés par l'IA, sous conditions** (décision du fondateur du 2 décembre 2026, `docs/12-plateforme-ticketing.md` § 5) : jamais exécutés automatiquement ; toujours une paire détection et correction, analysée avant d'être montrée (un script qui échoue l'analyse n'est jamais proposé) ; lue, approuvée et lancée par un technicien nommé, avec sa propre identité, sur le seul poste du demandeur ; une seule régénération après un échec, puis passage à un humain ; résolution déclarée seulement si la détection passe sur le poste ; tout est journalisé. Le contenu d'un ticket ne fournit jamais de commande. Copilot reste une option du technicien, jamais dans une boucle automatique.
+
+## Pivot en cours (décision du 2 décembre 2026)
+
+La plateforme devient un **ticketing intelligent « 24 h, zéro ticket orphelin »** : chaque ticket reçoit une solution ou une redirection directe vers le bon service. Cadrage, voies de résolution, horloge, annuaire des services, conditions des scripts et jalons P1 à P6 : `docs/12-plateforme-ticketing.md`. Ce qui suit reste valable sauf quand `docs/12` le remplace explicitement.
 
 ## Périmètre et priorités (décision du 6 novembre 2026)
 

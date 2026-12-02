@@ -168,7 +168,7 @@ C'est le point qui fera accepter (ou refuser) Relève par une DSI.
 
 1. **L'IA ne détient jamais de droits d'administration.** L'agent **prépare** l'action ; un technicien la valide depuis Teams, la console ou son téléphone ; **l'action s'exécute avec l'identité et les droits de ce technicien** (flux délégué OAuth « on-behalf-of »). Le journal indique qui a validé quoi.
 2. **Vérification d'identité de l'utilisateur** avant toute action sur son compte : notification sur l'application d'authentification, code au manager, ou rappel du technicien.
-3. **Scripts RMM** : uniquement ceux d'une liste blanche signée par le client, jamais un script généré par l'IA.
+3. **Scripts** : ~~uniquement ceux d'une liste blanche signée par le client, jamais un script généré par l'IA~~. **Règle levée sous conditions par le fondateur le 2 décembre 2026** : un script préparé par l'IA est une paire détection et correction, analysée avant d'être montrée, lue et lancée par un technicien nommé avec sa propre identité sur le seul poste du demandeur, jamais exécutée automatiquement, avec une seule régénération après échec. Les scripts de la liste blanche du client restent la voie préférée quand ils existent. Conditions complètes : `docs/12-plateforme-ticketing.md` § 5 et règle 8 de `CLAUDE.md`.
 4. **Identifiants des connecteurs** chiffrés dans Supabase Vault, jamais visibles dans l'interface ni dans les journaux.
 
 Skills : `securing-agentic-ai-tool-invocation`, `implementing-just-in-time-access-provisioning`, `performing-oauth-scope-minimization-review`, `auditing-mcp-servers-for-tool-poisoning`.
