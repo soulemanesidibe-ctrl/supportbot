@@ -51,6 +51,32 @@ Ce plan réconcilie le prompt de démarrage, le complément du 5 novembre (rôle
 | **J7** | Conformité et exploitation uniquement (brouillons à faire relire par un juriste : registre, AIPD, DPA, mentions AI Act art. 50, conservation, plan de réponse à incident, sous-traitants, sauvegarde testée, page « Sécurité »). | Tous les connecteurs du lot B |
 | **J8** | Mise en ligne pas à pas ; compte super administrateur dédié protégé par passkey ; vue ESN multi-clients dans le scénario de démonstration. **Ajout :** pas à pas pour monter le jeu d'évaluation avec les pilotes (consentement, anonymisation, envoi). | |
 
+### Pivot envisagé : ticketing intelligent (décembre 2026)
+
+Le fondateur étudie le passage de Relève à un outil de ticketing intelligent. Chaque ticket y suit une voie de résolution : matériel, logiciel (script préparé et relu par un technicien), ou transfert à l'équipe infrastructure ou à l'éditeur avec un dossier prérempli. L'étude de marché et d'antériorité du 30 novembre 2026 est tenue hors du dépôt. **Rien n'est encore développé pour ce pivot** : les règles non négociables de `CLAUDE.md` restent en vigueur tant que le fondateur ne les a pas changées.
+
+**Décision du 2 décembre 2026 : la promesse.** « **24 h, zéro ticket orphelin** ». Elle remplace l'idée de départ « 100 % des tickets clos en 48 h », que les mesures publiées rendent intenable : au mieux 54 % des incidents résolus en un jour ouvré (MetricNet, 2023).
+
+| Point | Décision |
+|---|---|
+| Ce qui est garanti | Chaque ticket est **résolu et vérifié, ou confié avec un dossier complet au bon responsable** (technicien, équipe infrastructure, éditeur ou constructeur) dans les 24 h. La garantie porte sur l'absence de ticket sans responsable ni plan, pas sur la résolution, qui dépend souvent de tiers. |
+| Ce qui est mesuré et publié | Le taux réel de tickets résolus en 24 h et le taux de réouverture à 7 jours, chaque mois, avec leurs effectifs, dans le rapport à la marque de l'ESN. Ils ne sont pas garantis. |
+| Décompte | **Jours ouvrés** : le compteur tourne du lundi au vendredi et s'arrête le week-end et les jours fériés. **Option 7 jours sur 7** pour les clients qui ont une astreinte le week-end. |
+| Pauses | Le compteur s'arrête, de façon **visible** dans le ticket et le rapport, quand on attend le salarié, quand un tiers a été saisi avec son dossier, ou pendant une panne globale confirmée par un incident regroupé (règle déjà codée). Chaque pause porte sa raison. |
+
+À confirmer avec les premières ESN, avant d'écrire l'horloge :
+- les engagements intermédiaires proposés, à savoir la prise en main en moins de 4 heures ouvrées et le dossier tiers transmis en moins de 8 heures ouvrées ;
+- la plage horaire de référence d'un client ;
+- la forme de la garantie : un avoir plafonné si l'engagement n'est pas tenu.
+
+**Décisions encore ouvertes, avant tout code du pivot :**
+- la règle « jamais un script généré par l'IA » (`docs/07` § 4, menace M24) : la lever sous conditions ou non ;
+- le rôle de Microsoft 365 Copilot : option côté technicien, Mistral par défaut ;
+- l'ajout des voies « identité et accès » et « question ou demande » aux trois voies ;
+- couche sur GLPI ou outil de ticketing autonome ;
+- le nom ;
+- les critères d'arrêt.
+
 ### Backlog produit ordonné (hors démo)
 
 On n'écrit pas leur code avant le premier client payant. Le schéma et les interfaces de connecteurs les accueillent déjà (`docs/11` § 1).
