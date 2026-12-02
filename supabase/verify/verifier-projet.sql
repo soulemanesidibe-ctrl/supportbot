@@ -1,4 +1,4 @@
--- VÉRIFICATION EN LECTURE SEULE d'un projet Supabase, après application des 20 migrations.
+-- VÉRIFICATION EN LECTURE SEULE d'un projet Supabase, après application des 21 migrations.
 -- Ne modifie rien. À coller en entier dans « SQL Editor » (une seule requête) puis Run.
 -- Lecture : la colonne « ok » doit valoir true sur toutes les lignes automatiques ; une ligne false se copie-colle telle quelle à Claude.
 -- Les lignes « à regarder » n'ont pas de verdict automatique (ok est vide) : comparez avec la colonne « attendu ».
@@ -9,9 +9,9 @@ tables_public as (
   where n.nspname = 'public' and c.relkind in ('r', 'p')
 ),
 checks(ordre, controle, attendu, trouve, ok) as (
-  select 1, 'Tables du schéma public', '40',
+  select 1, 'Tables du schéma public', '43',
          (select count(*)::text from tables_public),
-         (select count(*) = 40 from tables_public)
+         (select count(*) = 43 from tables_public)
   union all
   select 2, 'Tables SANS sécurité par ligne (RLS)', '0',
          (select count(*)::text from tables_public where not relrowsecurity),
@@ -102,6 +102,12 @@ checks(ordre, controle, attendu, trouve, ok) as (
             and tgname in ('notify_approval_delegations', 'notify_action_requests_delegation')),
          (select count(*) = 2 from pg_trigger where not tgisinternal
             and tgname in ('notify_approval_delegations', 'notify_action_requests_delegation'))  union all
+  select 9.91, 'Tickets « 24 h » : échéance calculée par la base, annuaire et pauses en place (migration 21)', '3',
+         (select count(*)::text from pg_trigger where not tgisinternal
+            and tgname in ('tickets_promise_guard', 'ticket_clock_pauses_guard', 'notify_service_directory')),
+         (select count(*) = 3 from pg_trigger where not tgisinternal
+            and tgname in ('tickets_promise_guard', 'ticket_clock_pauses_guard', 'notify_service_directory'))
+          and to_regprocedure('private.ticket_deadline(timestamptz, integer, text, text, text, tstzmultirange)') is not null  union all
   select 10, 'Index vectoriel HNSW de la base de connaissance', '1',
          (select count(*)::text from pg_indexes where indexname = 'kb_chunks_embedding_hnsw'),
          (select count(*) = 1 from pg_indexes where indexname = 'kb_chunks_embedding_hnsw')

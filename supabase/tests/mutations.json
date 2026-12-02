@@ -1551,5 +1551,126 @@
     "      where d.org_id = p_org and d.delegate_id = p_user\n"
    ]
   ]
+ },
+ {
+  "label": "horloge : l'échéance peut être saisie à la création",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "M44 l'échéance ne se saisit pas à la création",
+  "edits": [
+   [
+    "    if new.due_at is not null or new.engagement_met_at is not null or new.clock_started_at is not null then\n",
+    "    if false then\n"
+   ]
+  ]
+ },
+ {
+  "label": "horloge : l'échéance peut être modifiée après coup",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "M44 l'échéance ne se modifie pas",
+  "edits": [
+   [
+    "    if (new.due_at, new.engagement_met_at) is distinct from (old.due_at, old.engagement_met_at) then\n",
+    "    if false then\n"
+   ]
+  ]
+ },
+ {
+  "label": "calendrier : le lundi de Pâques est oublié",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "calendrier : fériés mobiles 2026",
+  "edits": [
+   [
+    "  if p_day in (e + 1, e + 39, e + 50) then return true; end if;",
+    "  if p_day in (e + 39, e + 50) then return true; end if;"
+   ]
+  ]
+ },
+ {
+  "label": "calendrier : le week-end compte comme ouvré",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "calendrier : samedi et Noël",
+  "edits": [
+   [
+    "$$ select extract(isodow from p_day) < 6 and not private.french_holiday(p_day, p_region) $$;",
+    "$$ select not private.french_holiday(p_day, p_region) $$;"
+   ]
+  ]
+ },
+ {
+  "label": "horloge : les pauses ne décalent pas l'échéance",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "échéance : une pause de 2 h décale de 2 h",
+  "edits": [
+   [
+    "                  - coalesce(p_pauses, '{}'::tstzmultirange);\n",
+    ";\n"
+   ]
+  ]
+ },
+ {
+  "label": "engagement : confié à un service sans dossier transmis compte comme tenu",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "confié à un service, plan écrit, dossier PAS",
+  "edits": [
+   [
+    "                                          or (new.owner_service_id is not null and new.dossier_sent_at is not null)))) then\n",
+    "                                          or (new.owner_service_id is not null)))) then\n"
+   ]
+  ]
+ },
+ {
+  "label": "redirection : le service d'un autre client est accepté",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "M42 le service responsable doit être dans l'annuaire DE CE client",
+  "edits": [
+   [
+    "     and not exists (select 1 from public.service_directory s where s.id = new.owner_service_id and s.org_id = new.org_id and s.active) then\n",
+    "     and not exists (select 1 from public.service_directory s where s.id = new.owner_service_id and s.active) then\n"
+   ]
+  ]
+ },
+ {
+  "label": "responsable : n'importe quelle personne est acceptée",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "responsable : un salarié n'est pas un responsable possible",
+  "edits": [
+   [
+    "     and not private.can_act_in_org(new.owner_user_id, new.org_id) then\n",
+    "     and false then\n"
+   ]
+  ]
+ },
+ {
+  "label": "annuaire : un changement n'est notifié à personne",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "M43 un ajout à l'annuaire prévient",
+  "edits": [
+   [
+    "create trigger notify_service_directory after insert or update on public.service_directory\n  for each row execute function private.notify_service_directory_change();\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "label": "pauses : une pause peut être effacée",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "M44 une pause ne s'efface pas",
+  "edits": [
+   [
+    "  if tg_op = 'DELETE' then raise exception 'Une pause ne s''efface pas : elle se termine (M44)'; end if;\n",
+    "  if tg_op = 'DELETE' then return old; end if;\n"
+   ]
+  ]
+ },
+ {
+  "label": "second facteur : les nouvelles tables ne l'exigent pas",
+  "file": "20261106102100_tickets_et_horloge.sql",
+  "expect": "SEC-33 annuaire",
+  "edits": [
+   [
+    "      'using ((select private.session_has_second_factor())) with check ((select private.session_has_second_factor()))',\n",
+    "      'using (true) with check (true)',\n"
+   ]
+  ]
  }
 ]
